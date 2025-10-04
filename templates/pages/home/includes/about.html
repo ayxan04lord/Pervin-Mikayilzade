@@ -1,0 +1,30 @@
+{% load static %}
+<div class="about-area2 section-padding40">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-7 col-md-12">
+        <!-- about-img -->
+        <div class="about-img">
+          <img src="{{ about.image.url }}" alt="" />
+        </div>
+      </div>
+      <div class="col-lg-5 col-md-12">
+        <div class="about-caption">
+          <!-- Section Tittle -->
+          <div class="section-tittle mb-35">
+            <h2>{{ about.title }}</h2>
+          </div>
+          <p class="pera-bottom mb-30">{{ about.description }}</p>
+          <div class="icon-about">
+            {% if about.icon1 %}
+              <img src="{{ about.icon1.url }}" alt="" class="mr-20" />
+            {% endif %}
+            {% if about.icon2 %}
+              <img src="{{ about.icon2.url }}" alt="" />
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

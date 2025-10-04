@@ -1,0 +1,24 @@
+{% load static %}
+
+<div class="container pb-150">
+    <div class="video-area section-bg2 d-flex align-items-center" 
+         {% if video_section and video_section.background_image %}
+             style="background-image: url('{{ video_section.background_image.url }}');"
+         {% else %}
+             data-background="{% static 'assets/img/gallery/video-bg.png' %}"
+         {% endif %}>
+        <div class="video-wrap position-relative">
+            <div class="video-icon">
+                {% if video_section and video_section.video_url %}
+                    <a class="popup-video btn-icon" href="{{ video_section.video_url }}">
+                        <i class="fas fa-play"></i>
+                    </a>
+                {% else %}
+                    <a class="popup-video btn-icon" href="https://www.youtube.com/watch?v=up68UAfH0d0">
+                        <i class="fas fa-play"></i>
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,34 @@
+{% load static %}
+<section class="home-blog-area section-padding30">
+  <div class="container">
+    <!-- Section Tittle -->
+    <div class="row justify-content-center">
+      <div class="col-lg-7 col-md-9 col-sm-10">
+        <div class="section-tittle text-center mb-100">
+          <h2>Son bloqlar</h2>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      {% for blog in blogs %}
+        <div class="col-lg-4 col-md-6">
+          <div class="home-blog-single mb-40">
+            <div class="blog-img-cap">
+              <div class="blog-img">
+                {% if blog.image %}
+                  <img src="{{ blog.image.url }}" alt="{{ blog.title }}" />
+                {% else %}
+                  <img src="{% static 'assets/img/gallery/blog1.png' %}" alt="Default Blog Image" />
+                {% endif %}
+              </div>
+              <div class="blog-cap">
+                <h3><a href="{{ blog.link|default:'#' }}">{{ blog.title }}</a></h3>
+                <p>{{ blog.description }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>

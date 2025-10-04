@@ -1,0 +1,55 @@
+{% load static %}
+
+<!-- Service Section -->
+<section class="wantToWork-area section-bg3"
+         {% if service_section and service_section.background_image %}
+            style="background-image: url('{{ service_section.background_image.url }}');"
+         {% endif %}>
+    <div class="container">
+        <div class="wants-wrapper w-padding2">
+            <div class="row align-items-center justify-content-between">
+                <div class="col-xl-7 col-lg-9 col-md-8">
+                    <div class="wantToWork-caption wantToWork-caption2">
+                        <h2>{{ service_section.title }}</h2>
+                        <p>{{ service_section.description }}</p>
+                    </div>
+                </div>
+                <div class="col-xl-2 col-lg-3 col-md-4">
+                    <a href="" class="btn f-right sm-left">Xidmətlərimiz</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Services Area -->
+<div class="service-area">
+    <div class="container">
+        <div class="row">
+            {% for service in services %}
+                <div class="col-lg-4 col-md-6 col-sm-6">
+                    <div class="single-cat text-center mb-50">
+                        <div class="cat-icon d-flex">
+                            {% if service.icon %}
+                                <img width="40%" src="{{ service.icon.url }}" alt="{{ service.title }}">
+                            {% else %}
+                                <img width='40%' src="{% static 'assets/img/icon/default.svg' %}" alt="icon">
+                            {% endif %}
+                        </div>
+                        <div class="cat-cap">
+                            <h5>
+                                <a href="{{ service.link|default:'#' }}">{{ service.title }}</a>
+                            </h5>
+                            <p>{{ service.description }}</p>
+                            <a href="{{ service.link|default:'#' }}" class="plus-btn">
+                                <i class="ti-plus"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            {% empty %}
+                <p class="text-center">Heç bir xidmət əlavə edilməyib.</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>

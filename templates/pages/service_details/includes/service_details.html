@@ -1,0 +1,54 @@
+{% load static %}
+
+<section class="blog_area single-post-area section-padding">
+    <div class="container">
+        <div class="row">
+            <!-- Sol tərəf: Service detalları -->
+            <div class="col-lg-8 posts-list">
+                <div class="single-post">
+                    <div class="feature-img">
+                        {% if service.icon %}
+                            <img class="img-fluid" src="{{ service.icon.url }}" alt="{{ service.title }}">
+                        {% else %}
+                            <img class="img-fluid" src="{% static 'assets/img/icon/services1.svg' %}" alt="{{ service.title }}">
+                        {% endif %}
+                    </div>
+                    <div class="blog_details">
+                        <h2 style="color: #2d2d2d;">{{ service.title }}</h2>
+                        <ul class="blog-info-link mt-3 mb-4">
+                            <li><a href="#"><i class="fa fa-user"></i> Xidmət</a></li>
+                            <li><a href="#"><i class="fa fa-calendar"></i> {{ service.created_at|date:"d M, Y" }}</a></li>
+                        </ul>
+                        <div class="blog-content">
+                            {{ service.description|linebreaks }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sağ tərəf: Son bloqlar -->
+            <div class="col-lg-4">
+                <div class="blog_right_sidebar">
+                    <aside class="single_sidebar_widget popular_post_widget">
+                        <h3 class="widget_title" style="color: #2d2d2d;">Son Bloqlar</h3>
+                        {% for blog in recent_blogs %}
+                        <div class="media post_item">
+                            {% if blog.image %}
+                                <img src="{{ blog.image.url }}" alt="{{ blog.title }}" style="width:80px; height:80px; object-fit:cover;">
+                            {% else %}
+                                <img src="{% static 'assets/img/blog/single_blog_1.png' %}" alt="blog">
+                            {% endif %}
+                            <div class="media-body">
+                                <a href="{% url 'blog_detail' blog.pk %}">
+                                    <h3 style="color: #2d2d2d;">{{ blog.title|truncatewords:5 }}</h3>
+                                </a>
+                                <p>{{ blog.created_at|date:"d M, Y" }}</p>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </aside>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

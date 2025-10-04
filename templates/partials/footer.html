@@ -1,0 +1,130 @@
+{% load static %}
+<section class="about-low-area mt-30">
+  <div class="container">
+    <div class="about-cap-wrapper">
+      <div class="row">
+        <div class="col-xl-5 col-lg-6 col-md-10 offset-xl-1">
+          <div class="about-caption mb-50">
+            <div class="section-tittle mb-35">
+              <h2>Qəbula yazıl</h2>
+            </div> <p>Ginekoloq baxışı və müayinə üçün anketi doldurun</p> <a href="/qebula-yazil/" class="border-btn">Qəbula yazıl</a>
+          </div>
+        </div> <div class="col-lg-6 col-md-12">
+          <!-- about-img --> <div class="about-img">
+            <div class="about-font-img">
+              <img src="{{ site_settings.about_image.url }}" alt="" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="footer-wrappr section-bg3" data-background="{% static 'assets/img/gallery/footer-bg.png' %}">
+    <div class="footer-area footer-padding">
+      <div class="container">
+        <div class="row justify-content-between">
+          <!-- 1-ci sütun -->
+          <div class="col-xl-8 col-lg-8 col-md-6 col-sm-12">
+            <div class="single-footer-caption mb-50">
+              <!-- Loqo -->
+              <div class="footer-logo mb-25">
+                {% if site_settings.footer_logo %}
+                  <a href="{% url 'home' %}"><img src="{{ site_settings.footer_logo.url }}" alt="{{ site_settings.site_name }}" /></a>
+                {% else %}
+                  <a href="{% url 'home' %}"><img src="{% static 'assets/img/logo/logo2_footer.png' %}" alt="Logo" /></a>
+                {% endif %}
+              </div>
+
+              <!-- Menyu -->
+              <div class="header-area">
+                <div class="main-header main-header2">
+                  <div class="menu-main d-flex align-items-center justify-content-start">
+                    <div class="main-menu main-menu2">
+                      <nav>
+                        <ul>
+                          <li>
+                            <a href="/">Ana səhifə</a>
+                          </li>
+                          <li>
+                            <a href="/haqqimizda/">Haqqımızda</a>
+                          </li>
+                          <li>
+                            <a href="/xidmetler/">Xidmətlər</a>
+                          </li>
+                          <li>
+                            <a href="/bloq/">Bloq</a>
+                          </li>
+                          <li>
+                            <a href="/elaqe/">Əlaqə</a>
+                          </li>
+                        </ul>
+                      </nav>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Sosial şəbəkələr -->
+              <div class="footer-social mt-50">
+                {% if site_settings.instagram %}
+                  <a href="{{ site_settings.instagram }}" target="_blank"><i class="fab fa-instagram"></i></a>
+                {% endif %}
+                {% if site_settings.facebook %}
+                  <a href="{{ site_settings.facebook }}" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                {% endif %}
+                {% if site_settings.youtube %}
+                  <a href="{{ site_settings.youtube }}" target="_blank"><i class="fab fa-youtube"></i></a>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+
+          <!-- 2-ci sütun: Son 3 blog -->
+          <div class="col-xl-4 col-lg-4 col-md-6 col-sm-12">
+            <div class="single-footer-caption">
+              <h4 class="footer-title mb-4 text-white">Bloqlar</h4>
+              <ul class="footer-blog-list">
+                {% for blog in latest_blogs %}
+                  <li class="footer-blog-item d-flex align-items-center mb-4">
+                    {% if blog.image %}
+                      <div class="footer-blog-img">
+                        <img src="{{ blog.image.url }}" alt="{{ blog.title }}" />
+                      </div>
+                    {% endif %}
+                    <div class="footer-blog-content">
+                      <a href="{% url 'blog_detail' blog.id %}" class="footer-blog-title">{{ blog.title|truncatechars:60 }}</a>
+                      <span class="footer-blog-date">{{ blog.created_at|date:'j F Y, H:i' }}</span>
+                    </div>
+                  </li>
+                {% empty %}
+                  <li class="text-white">Hələ blog əlavə olunmayıb.</li>
+                {% endfor %}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer alt hissə -->
+    <div class="footer-bottom-area">
+      <div class="container">
+        <div class="footer-border">
+          <div class="row">
+            <div class="col-xl-10">
+              <div class="footer-copy-right">
+                <p>
+                  Copyright &copy;<script>
+                                    document.write(new Date().getFullYear())
+                                  </script>Bütün hüquqlar qorunur
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>

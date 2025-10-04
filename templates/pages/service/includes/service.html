@@ -1,0 +1,86 @@
+{% load static %}
+
+<!-- Service Section Başlığı -->
+<section class="wantToWork-area" 
+    {% if service_section and service_section.background_image %}
+        style="background-image: url('{{ service_section.background_image.url }}');"
+    {% endif %}>
+    <div class="container">
+        <div class="wants-wrapper w-padding2">
+            <div class="row align-items-center justify-content-between">
+                <div class="col-xl-7 col-lg-9 col-md-8">
+                    <div class="wantToWork-caption wantToWork-caption2">
+                        <h2>{{ service_section.title|default:"Happy mind <br>healthy life" }}</h2>
+                        <p>{{ service_section.description|default:"Almost before we knew it, we had left the ground" }}</p>
+                    </div>
+                </div>
+                <div class="col-xl-2 col-lg-3 col-md-4">
+                    <a href="#" class="btn f-right sm-left">Xidmətlərimiz</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Xidmətlər -->
+{% load static %}
+<div class="service-area">
+    <div class="container">
+        <div class="row">
+            {% for service in page_obj %}
+            <div class="col-lg-4 col-md-6 col-sm-6">
+                <div class="single-cat text-center mb-50">
+                    <div class="cat-icon">
+                        {% if service.icon %}
+                            <img width='40%' src="{{ service.icon.url }}" alt="{{ service.title }}">
+                        {% else %}
+                            <img width='40%' src="{% static 'assets/img/icon/services1.svg' %}" alt="Service Icon">
+                        {% endif %}
+                    </div>
+                    <div class="cat-cap">
+                        <h5><a href="{% url 'service_detail' service.pk %}">{{ service.title }}</a></h5>
+                        <p>{{ service.description }}</p>
+                        <a href="{% url 'service_detail' service.pk %}" class="plus-btn"><i class="ti-plus"></i></a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Pagination -->
+        {% if page_obj.has_other_pages %}
+        <div class="pagination d-flex justify-content-center m-4">
+            <ul class="d-flex list-unstyled">
+                {% if page_obj.has_previous %}
+                    <li>
+                        <a href="?page={{ page_obj.previous_page_number }}" class="page-link">
+                            &laquo;
+                        </a>
+                    </li>
+                {% endif %}
+
+                {% for num in page_obj.paginator.page_range %}
+                    {% if page_obj.number == num %}
+                        <li>
+                            <a href="?page={{ num }}" class="page-link active">{{ num }}</a>
+                        </li>
+                    {% else %}
+                        <li>
+                            <a href="?page={{ num }}" class="page-link">{{ num }}</a>
+                        </li>
+                    {% endif %}
+                {% endfor %}
+
+                {% if page_obj.has_next %}
+                    <li>
+                        <a href="?page={{ page_obj.next_page_number }}" class="page-link">
+                            &raquo;
+                        </a>
+                    </li>
+                {% endif %}
+            </ul>
+        </div>
+        {% endif %}
+    </div>
+</div>
+

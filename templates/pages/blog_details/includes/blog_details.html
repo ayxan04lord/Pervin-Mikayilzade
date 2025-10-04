@@ -1,0 +1,70 @@
+{% load static %}
+
+<section class="blog_area single-post-area section-padding">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 posts-list">
+                <div class="single-post">
+                    <div class="feature-img">
+                        {% if blog.image %}
+                            <img class="img-fluid" src="{{ blog.image.url }}" alt="{{ blog.title }}">
+                        {% else %}
+                            <img class="img-fluid" src="{% static 'assets/img/blog/single_blog_1.png' %}" alt="">
+                        {% endif %}
+                    </div>
+                    <div class="blog_details">
+                        <h2 style="color: #2d2d2d;">{{ blog.title }}</h2>
+                        <ul class="blog-info-link mt-3 mb-4">
+                            <li><a href="#"><i class="fa fa-user"></i> {{ blog.category|default:"Ümumi" }}</a></li>
+                            <li><a href="#"><i class="fa fa-comments"></i> {{ blog.comments.count }} Şərh</a></li>
+                        </ul>
+                        <div class="blog-content">
+                            {{ blog.content|linebreaks }}
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Şərhlər bölməsi (isteğe bağlı) -->
+                {% if blog.comments.exists %}
+                <div class="comments-area mt-5">
+                    <h4 style="color: #2d2d2d;">{{ blog.comments.count }} Şərh</h4>
+                    {% for comment in blog.comments.all %}
+                    <div class="comment-list mb-4">
+                        <div class="single-comment">
+                            <div class="desc">
+                                <h5><a href="#">{{ comment.name }}</a></h5>
+                                <p class="date">{{ comment.created_at|date:"M d, Y - H:i" }}</p>
+                                <p class="comment">{{ comment.comment }}</p>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+            
+            <div class="col-lg-4">
+    <div class="blog_right_sidebar">
+        <aside class="single_sidebar_widget popular_post_widget">
+            <h3 class="widget_title" style="color: #2d2d2d;">Son Xidmətlər</h3>
+            {% for recent_service in recent_services %}
+            <div class="media post_item">
+                {% if recent_service.icon %}
+                    <img src="{{ recent_service.icon.url }}" alt="{{ recent_service.title }}" style="width:80px; height:80px; object-fit:cover;">
+                {% else %}
+                    <img src="{% static 'assets/img/icon/services1.svg' %}" alt="service">
+                {% endif %}
+                <div class="media-body">
+                    <a href="{{ recent_service.link|default:'#' }}">
+                        <h3 style="color: #2d2d2d;">{{ recent_service.title|truncatewords:5 }}</h3>
+                    </a>
+                    <p>{{ recent_service.created_at|date:"M d, Y" }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </aside>
+    </div>
+</div>
+        </div>
+    </div>
+</section>

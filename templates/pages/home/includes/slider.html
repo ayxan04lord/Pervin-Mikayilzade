@@ -1,0 +1,33 @@
+
+  <!-- ? Slider Area Start -->
+  <div class="slider-area" style="background-image: url('{{ slider.background.url }}');">
+    <div class="slider-active dot-style">
+      {% if slider %}
+        <div class="single-slider d-flex align-items-center slider-height">
+          <div class="container">
+            <div class="row align-items-center">
+              <div class="col-xl-7 col-lg-8 col-md-10">
+                <div class="hero-wrapper">
+                  {% if slider.video_url %}
+                    <div class="video-icon">
+                      <a class="popup-video btn-icon" href="{{ slider.video_url }}" data-animation="bounceIn" data-delay=".4s"><i class="fas fa-play"></i></a>
+                    </div>
+                  {% endif %}
+                  <div class="hero__caption">
+                    {% if slider.title %}
+                      <h1 data-animation="fadeInUp" data-delay=".3s">{{ slider.title }}</h1>
+                    {% endif %}
+                    {% if slider.description %}
+                      <p data-animation="fadeInUp" data-delay=".6s">{{ slider.description|linebreaks }}</p>
+                    {% endif %}
+
+                    <a href="#" class="btn" data-animation="fadeInLeft" data-delay=".3s">Qəbula yazıl</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      {% endif %}
+    </div>
+  </div>
