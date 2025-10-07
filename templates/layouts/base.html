@@ -1,35 +1,125 @@
 {% load static %}
+
 <!DOCTYPE html>
-<html class="no-js" lang="zxx">
-  <meta http-equiv="content-type" content="text/html;charset=utf-8" />
+<html class="no-js" lang="az">
   <head>
     <meta charset="utf-8" />
     <meta http-equiv="x-ua-compatible" content="ie=edge" />
-    <title>Health | Template</title>
-    <meta name="description" content="" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="manifest" href="site.html" />
-    <link rel="shortcut icon" type="image/x-icon" href="{% static 'assets/' %}img/favicon.ico" />
-    <link rel="stylesheet" href="{% static 'assets/' %}css/bootstrap.min.css" />
-    <link rel="stylesheet" href="{% static 'assets/' %}css/owl.carousel.min.css" />
-    <link rel="stylesheet" href="{% static 'assets/' %}css/slicknav.css" />
-    <link rel="stylesheet" href="{% static 'assets/' %}css/flaticon.css" />
-    <link rel="stylesheet" href="{% static 'assets/' %}css/gijgo.css" />
-    <link rel="stylesheet" href="{% static 'assets/' %}css/animate.min.css" />
-    <link rel="stylesheet" href="{% static 'assets/' %}css/animated-headline.css" />
-    <link rel="stylesheet" href="{% static 'assets/' %}css/magnific-popup.css" />
-    <link rel="stylesheet" href="{% static 'assets/' %}css/fontawesome-all.min.css" />
-    <link rel="stylesheet" href="{% static 'assets/' %}css/themify-icons.css" />
-    <link rel="stylesheet" href="{% static 'assets/' %}css/slick.css" />
-    <link rel="stylesheet" href="{% static 'assets/' %}css/nice-select.css" />
-    <link rel="stylesheet" href="{% static 'assets/' %}css/style.css" />
-    <link rel="stylesheet" href="{% static 'assets/' %}css/pagination.css" />
+
+    <!-- Favicon -->
+    {% if site_settings.favicon %}
+      <link rel="shortcut icon" href="{{ site_settings.favicon.url }}" type="image/x-icon" />
+    {% else %}
+      <link rel="shortcut icon" href="{% static 'assets/img/favicon.ico' %}" type="image/x-icon" />
+    {% endif %}
+
+    <!-- SEO Meta -->
+    <title>{{ seo.title|default:site_settings.site_name }}</title>
+    <meta name="description" content="{{ seo.description|default:'' }}" />
+    {% if seo.keywords %}
+      <meta name="keywords" content="{{ seo.keywords }}" />
+    {% endif %}
+    <meta name="robots" content="INDEX,FOLLOW" />
+    {% if seo.enable_canonical_urls %}
+      <link rel="canonical" href="{{ request.build_absolute_uri }}" />
+    {% endif %}
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="{{ seo.og_title|default:seo.title }}" />
+    <meta property="og:description" content="{{ seo.og_description|default:seo.description }}" />
+    <meta property="og:type" content="{{ seo.og_type|default:'website' }}" />
+    <meta property="og:url" content="{{ request.build_absolute_uri }}" />
+    {% if seo.og_image %}
+      <meta property="og:image" content="{{ seo.og_image.url }}" />
+    {% elif site_settings.logo %}
+      <meta property="og:image" content="{{ site_settings.logo.url }}" />
+    {% endif %}
+    {% if site_settings.site_name %}
+      <meta property="og:site_name" content="{{ site_settings.site_name }}" />
+    {% endif %}
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="{{ seo.twitter_card|default:'summary_large_image' }}" />
+    {% if seo.twitter_site %}
+      <meta name="twitter:site" content="{{ seo.twitter_site }}" />
+    {% endif %}
+    {% if seo.twitter_creator %}
+      <meta name="twitter:creator" content="{{ seo.twitter_creator }}" />
+    {% endif %}
+    <meta name="twitter:title" content="{{ seo.og_title|default:seo.title }}" />
+    <meta name="twitter:description" content="{{ seo.og_description|default:seo.description }}" />
+    {% if seo.og_image %}
+      <meta name="twitter:image" content="{{ seo.og_image.url }}" />
+    {% endif %}
+
+    <!-- Google Search Console Verification -->
+    {% if seo.google_search_console_verification %}
+      <meta name="google-site-verification" content="{{ seo.google_search_console_verification }}" />
+    {% endif %}
+
+    <!-- Google Analytics -->
+    {% if seo.google_analytics_id %}
+      <script async src="https://www.googletagmanager.com/gtag/js?id={{ seo.google_analytics_id }}"></script>
+      <script>
+        window.dataLayer = window.dataLayer || []
+        function gtag() {
+          dataLayer.push(arguments)
+        }
+        gtag('js', new Date())
+        gtag('config', '{{ seo.google_analytics_id }}')
+      </script>
+    {% endif %}
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{% static 'assets/css/bootstrap.min.css' %}" />
+    <link rel="stylesheet" href="{% static 'assets/css/owl.carousel.min.css' %}" />
+    <link rel="stylesheet" href="{% static 'assets/css/style.css' %}" />
+    <link rel="stylesheet" href="{% static 'assets/css/custom_styles.css' %}" />
+    <link rel="stylesheet" href="{% static 'assets/css/animate.min.css' %}" />
+    <link rel="stylesheet" href="{% static 'assets/css/animated-headline.css' %}" />
+    <link rel="stylesheet" href="{% static 'assets/css/flaticon.css' %}" />
+    <link rel="stylesheet" href="{% static 'assets/css/gjgo.css' %}" />
+    <link rel="stylesheet" href="{% static 'assets/css/magnific-popup.css' %}" />
+    <link rel="stylesheet" href="{% static 'assets/css/nice-select.css' %}" />
+    <link rel="stylesheet" href="{% static 'assets/css/slick.css' %}" />
+    <link rel="stylesheet" href="{% static 'assets/css/slicknav.css' %}" />
+    <link rel="stylesheet" href="{% static 'assets/css/responsive.css' %}" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+    <script src="{% static 'assets/js/jquery.magnific-popup.js' %}"></script>
+    <script src="{% static 'assets/js/wow.min.js' %}"></script>
+    <link rel="stylesheet" href="{% static 'assets/css/themify-icons.css' %}" />
+
+    <!-- Schema.org Organization -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "{{ site_settings.site_name }}",
+      "url": "{{ request.scheme }}://{{ request.get_host }}",
+      "logo": "{% if site_settings.logo %}{{ site_settings.logo.url }}{% endif %}",
+      "description": "{{ site_settings.description|default:seo.description }}",
+      "foundingDate": "{{ site_settings.founding_date|default:'' }}",
+      "founder": "{{ site_settings.founder|default:'' }}",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "{{ site_settings.phone|default:'' }}",
+        "contactType": "customer service",
+        "email": "{{ site_settings.email|default:'' }}",
+        "areaServed": "AZ"
+      },
+      "sameAs": [
+        {% if site_settings.facebook %}"{{ site_settings.facebook }}"{% if site_settings.instagram or site_settings.youtube %},{% endif %}{% endif %}
+        {% if site_settings.instagram %}"{{ site_settings.instagram }}"{% if site_settings.youtube %},{% endif %}{% endif %}
+        {% if site_settings.youtube %}"{{ site_settings.youtube }}"{% endif %}
+      ]
+    }
+    </script>
   </head>
   <body>
     {% include 'partials/head.html' %}
     <main>
       {% block content %}
-
       {% endblock %}
     </main>
     {% include 'partials/footer.html' %}

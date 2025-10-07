@@ -1,0 +1,140 @@
+.pagination ul {
+    gap: 15px;
+}
+
+.pagination .page-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    color: #7a6ad8;
+    font-size: 18px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.3s;
+}
+
+.pagination .page-link:hover {
+    background: #f1f1f1;
+}
+
+.pagination .page-link.active {
+    background: #28e06f;
+    color: #fff;
+    font-weight: bold;
+}
+
+.contact-section textarea,
+.contact-section input {
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+.contact-section button {
+    border-radius: 5px;
+}
+.contact-section ul li i {
+    font-size: 1.5rem;
+    vertical-align: middle;
+}
+
+/* Appointment form input və textarea */
+.appointment-form textarea,
+.appointment-form input {
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    padding: 10px;
+}
+
+/* Button dizaynı */
+.appointment-form button {
+    border-radius: 5px;
+    padding: 10px 20px;
+}
+
+/* Əgər sosial ikon və ya list varsa */
+.appointment-container ul li i {
+    font-size: 1.5rem;
+    vertical-align: middle;
+}
+
+
+
+/* === Footer Blog Section === */
+.footer-latest-blog {
+  color: #fff;
+}
+
+.footer-title {
+  font-size: 20px;
+  font-weight: 600;
+  
+  position: relative;
+  padding-bottom: 10px;
+}
+
+.footer-title::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 40px;
+  height: 2px;
+  background: #f15b43; /* narıncı accent */
+  border-radius: 2px;
+}
+
+.footer-blog-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-blog-item {
+  display: flex;
+  align-items: center;
+  transition: all 0.3s ease;
+}
+
+.footer-blog-item:hover {
+  transform: translateX(5px);
+}
+
+.footer-blog-img {
+  flex-shrink: 0;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  overflow: hidden;
+  margin-right: 15px;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.footer-blog-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.footer-blog-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.footer-blog-title {
+  font-size: 15px;
+  font-weight: 500;
+  color: black;
+  text-decoration: none;
+  line-height: 1.3;
+}
+
+
+.footer-blog-date {
+  font-size: 13px;
+  color: #cccccc;
+  margin-top: 4px;
+}

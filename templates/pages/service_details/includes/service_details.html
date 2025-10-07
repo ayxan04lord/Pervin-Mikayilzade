@@ -39,7 +39,7 @@
                                 <img src="{% static 'assets/img/blog/single_blog_1.png' %}" alt="blog">
                             {% endif %}
                             <div class="media-body">
-                                <a href="{% url 'blog_detail' blog.pk %}">
+                                <a href="{% url 'blog_detail' blog.slug %}">
                                     <h3 style="color: #2d2d2d;">{{ blog.title|truncatewords:5 }}</h3>
                                 </a>
                                 <p>{{ blog.created_at|date:"d M, Y" }}</p>

@@ -1,5 +1,18 @@
 {% extends '../../layouts/base.html' %}
 {% load static %}
+
+{% block title %}{{ blog.meta_title|default:blog.title }}{% endblock %}
+{% block description %}{{ blog.meta_description|default:blog.content|truncatechars:160 }}{% endblock %}
+{% block keywords %}{{ blog.meta_keyword }}{% endblock %}
+
+{% block og_title %}{{ blog.meta_title|default:blog.title }}{% endblock %}
+{% block og_description %}{{ blog.meta_description|default:blog.content|truncatechars:160 }}{% endblock %}
+{% block og_image %}
+    {% if blog.image %}
+        {{ blog.image.url }}
+    {% endif %}
+{% endblock %}
+
 {% block content %}
   {% include 'pages/blog_details/includes/slider.html' %}
   {% include 'pages/blog_details/includes/blog_details.html' %}

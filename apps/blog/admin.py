@@ -9,8 +9,8 @@ class BlogCommentInline(admin.TabularInline):
 
 @admin.register(Blog)
 class BlogAdmin(admin.ModelAdmin):
-    list_display = ('title', 'category', 'created_at', 'comment_count')
-    list_filter = ('category', 'created_at')
+    list_display = ('title', 'category', 'created_at', 'show_on_home', 'comment_count')
+    list_filter = ('category', 'created_at', 'show_on_home')
     search_fields = ('title', 'content', 'category')
     readonly_fields = ('created_at',)
     date_hierarchy = 'created_at'
@@ -18,7 +18,7 @@ class BlogAdmin(admin.ModelAdmin):
     
     fieldsets = (
         ('Əsas məlumat', {
-            'fields': ('title', 'category', 'content')
+            'fields': ('title', 'category', 'content', 'show_on_home')
         }),
         ('Şəkil', {
             'fields': ('image',)

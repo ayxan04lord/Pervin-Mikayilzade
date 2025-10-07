@@ -5,7 +5,7 @@
     <div class="row justify-content-center">
       <div class="col-lg-7 col-md-9 col-sm-10">
         <div class="section-tittle text-center mb-100">
-          <h2>Son bloqlar</h2>
+          <h2>Bloqlar</h2>
         </div>
       </div>
     </div>
@@ -16,13 +16,15 @@
             <div class="blog-img-cap">
               <div class="blog-img">
                 {% if blog.image %}
-                  <img src="{{ blog.image.url }}" alt="{{ blog.title }}" />
+                  <a href="{% url 'blog_detail' blog.id %}"><img src="{{ blog.image.url }}" alt="{{ blog.title }}" /></a>
+                  
                 {% else %}
-                  <img src="{% static 'assets/img/gallery/blog1.png' %}" alt="Default Blog Image" />
+                    <a href="{% url 'blog_detail' blog.id %}"><img src="{% static 'assets/img/gallery/blog1.png' %}" alt="Default Blog Image" /></a>
+                  
                 {% endif %}
               </div>
               <div class="blog-cap">
-                <h3><a href="{{ blog.link|default:'#' }}">{{ blog.title }}</a></h3>
+                <h3><a href="{% url 'blog_detail' blog.id %}">{{ blog.title }}</a></h3>
                 <p>{{ blog.description }}</p>
               </div>
             </div>

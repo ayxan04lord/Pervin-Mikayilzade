@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Slider, About, ServiceSection, Service, Testimonial, VideoSection, Blog
+from .models import Slider, About, ServiceSection, Service, Testimonial, VideoSection
 
 # ---------------- Slider ----------------
 @admin.register(Slider)
@@ -78,13 +78,4 @@ class VideoSectionAdmin(admin.ModelAdmin):
     )
 
 # ---------------- Blog ----------------
-@admin.register(Blog)
-class BlogAdmin(admin.ModelAdmin):
-    list_display = ('title', 'created_at')
-    search_fields = ('title', 'description')
-    list_filter = ('created_at',)
-    fieldsets = (
-        (None, {
-            'fields': ('title', 'description', 'image', 'link')
-        }),
-    )
+

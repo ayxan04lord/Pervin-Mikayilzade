@@ -38,10 +38,10 @@
                         </div>
                         <div class="cat-cap">
                             <h5>
-                                <a href="{{ service.link|default:'#' }}">{{ service.title }}</a>
+                                <a href="{% url 'service_detail' service.pk %}">{{ service.title }}</a>
                             </h5>
                             <p>{{ service.description }}</p>
-                            <a href="{{ service.link|default:'#' }}" class="plus-btn">
+                            <a href="{% url 'service_detail' service.pk %}" class="plus-btn">
                                 <i class="ti-plus"></i>
                             </a>
                         </div>

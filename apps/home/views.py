@@ -1,5 +1,6 @@
 from django.shortcuts import render
-from .models import Slider, About, ServiceSection, Service, Testimonial, VideoSection, Blog
+from apps.blog.models import Blog
+from .models import Slider, About, ServiceSection, Service, Testimonial, VideoSection
 
 def index(request):
     context = {

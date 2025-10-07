@@ -2,6 +2,10 @@
 """Django's command-line utility for administrative tasks."""
 import os
 import sys
+# manage.py və wsgi.py fayllarının əvvəlində əlavə et:
+import dotenv
+dotenv.load_dotenv()
+
 
 
 def main():

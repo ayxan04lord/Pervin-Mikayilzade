@@ -2,8 +2,28 @@ from django.db import models
 from django.core.validators import MaxLengthValidator
 from django.utils.translation import gettext_lazy as _
 
+class Slider(models.Model):
+    PAGE_CHOICES = [
+        ("default", "Default"),
+        ("about", "Haqqımızda"),
+        ("contact", "Əlaqə"),
+        ("blog", "Bloq"),
+        ("appointment", "Müraciət"),
+        ("service", "Xidmətlər")
+    ]
 
-from django.db import models
+    page = models.CharField(max_length=50, choices=PAGE_CHOICES)
+    title = models.CharField(max_length=255)
+    description = models.TextField(blank=True, null=True)
+    image = models.ImageField(upload_to="slider/")
+    is_active = models.BooleanField(default=True)
+    order = models.PositiveIntegerField(default=1)
+
+    class Meta:
+        ordering = ['order']
+
+    def __str__(self):
+        return f"{self.page} - {self.title}"
 
 class SiteSettings(models.Model):
     """Saytın ümumi ayarları və Footer məlumatları"""
@@ -151,7 +171,7 @@ class SEOSettings(models.Model):
         ("contact", "Əlaqə"),
         ("blog", "Bloq"),
         ("appointment", "Müraciət"),
-        ("services", "Xidmətlər")
+        ("service", "Xidmətlər")
     ]
     
     OG_TYPE_CHOICES = [

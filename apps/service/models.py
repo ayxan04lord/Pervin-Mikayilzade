@@ -1,4 +1,7 @@
 from django.db import models
+from utils.models.seo import SEOModel
+from django.utils.text import slugify
+
 
 # Service Section (bölmə başlığı, təsviri, fon)
 class ServiceSection(models.Model):
@@ -16,17 +19,18 @@ class ServiceSection(models.Model):
         verbose_name="Fon şəkil",
         blank=True, null=True
     )
+    
 
     class Meta:
-        verbose_name = "Service Bölməsi"
-        verbose_name_plural = "Service Bölməsi"
+        verbose_name = "Xidmətlər Bölməsi"
+        verbose_name_plural = "Xidmətlər Bölməsi"
 
     def __str__(self):
-        return self.title or "Service Bölməsi"
+        return self.title or "Xidmətlər Bölməsi"
 
 
 # Service (hər bir xidmət)
-class Service(models.Model):
+class Service(SEOModel):
     title = models.CharField(
         max_length=255, 
         verbose_name="Başlıq", 
@@ -46,11 +50,17 @@ class Service(models.Model):
         auto_now_add=True, 
         verbose_name="Yaradılma tarixi"
     )
+    slug = models.SlugField(max_length=255, unique=True, blank=True)
+
+    def save(self, *args, **kwargs):
+        if not self.slug:
+            self.slug = slugify(self.title)
+        super().save(*args, **kwargs)
 
     class Meta:
-        verbose_name = "Service"
-        verbose_name_plural = "Services"
+        verbose_name = "Xidmət"
+        verbose_name_plural = "Xidmətlər"
         ordering = ['created_at']
 
     def __str__(self):
-        return self.title or "Service"
+        return self.title or "Xidmət"

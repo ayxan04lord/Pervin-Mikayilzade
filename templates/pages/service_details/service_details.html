@@ -1,5 +1,18 @@
 {% extends '../../layouts/base.html' %}
 {% load static %}
+
+{% block title %}{{ service.meta_title|default:service.title }}{% endblock %}
+{% block description %}{{ service.meta_description|default:service.description|truncatechars:160 }}{% endblock %}
+{% block keywords %}{{ service.meta_keyword }}{% endblock %}
+
+{% block og_title %}{{ service.meta_title|default:service.title }}{% endblock %}
+{% block og_description %}{{ service.meta_description|default:service.description|truncatechars:160 }}{% endblock %}
+{% block og_image %}
+    {% if service.icon %}
+        {{ service.icon.url }}
+    {% endif %}
+{% endblock %}
+
 {% block content %}
   {% include 'pages/service_details/includes/slider.html' %}
   {% include 'pages/service_details/includes/service_details.html' %}

@@ -142,11 +142,11 @@ class Testimonial(models.Model):
     )
 
     class Meta:
-        verbose_name = "Testimonial"
-        verbose_name_plural = "Testimoniallər"
+        verbose_name = "Rəy"
+        verbose_name_plural = "Rəylər"
 
     def __str__(self):
-        return self.founder_name or "Testimonial"
+        return self.founder_name or "Rəy"
 
 class VideoSection(models.Model):
     video_url = models.URLField(
@@ -165,38 +165,5 @@ class VideoSection(models.Model):
 
     def __str__(self):
         return self.video_url or "Video Bölməsi"
-
-
-class Blog(models.Model):
-    title = models.CharField(
-        max_length=255,
-        verbose_name="Başlıq",
-        blank=True, null=True
-    )
-    description = models.TextField(
-        verbose_name="Qısa təsvir",
-        blank=True, null=True
-    )
-    image = models.ImageField(
-        upload_to='blog/',
-        verbose_name="Şəkil",
-        blank=True, null=True
-    )
-    link = models.URLField(
-        verbose_name="Link",
-        blank=True, null=True
-    )
-    created_at = models.DateTimeField(
-        auto_now_add=True,
-        verbose_name="Yaradılma tarixi"
-    )
-
-    class Meta:
-        verbose_name = "Blog"
-        verbose_name_plural = "Bloglar"
-        ordering = ['-created_at']
-
-    def __str__(self):
-        return self.title or "Blog"
 
 

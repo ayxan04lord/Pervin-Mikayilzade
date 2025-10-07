@@ -55,7 +55,7 @@
                     <img src="{% static 'assets/img/icon/services1.svg' %}" alt="service">
                 {% endif %}
                 <div class="media-body">
-                    <a href="{{ recent_service.link|default:'#' }}">
+                    <a href="{% url 'service_detail' recent_service.slug %}">
                         <h3 style="color: #2d2d2d;">{{ recent_service.title|truncatewords:5 }}</h3>
                     </a>
                     <p>{{ recent_service.created_at|date:"M d, Y" }}</p>

@@ -38,9 +38,9 @@
                         {% endif %}
                     </div>
                     <div class="cat-cap">
-                        <h5><a href="{% url 'service_detail' service.pk %}">{{ service.title }}</a></h5>
+                        <h5><a href="{% url 'service_detail' service.slug %}">{{ service.title }}</a></h5>
                         <p>{{ service.description }}</p>
-                        <a href="{% url 'service_detail' service.pk %}" class="plus-btn"><i class="ti-plus"></i></a>
+                        <a href="{% url 'service_detail' service.slug %}" class="plus-btn"><i class="ti-plus"></i></a>
                     </div>
                 </div>
             </div>

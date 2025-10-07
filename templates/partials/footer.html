@@ -21,7 +21,8 @@
   </div>
 </section>
 <footer>
-  <div class="footer-wrappr section-bg3" data-background="{% static 'assets/img/gallery/footer-bg.png' %}">
+  <div class="footer-wrappr section-bg3"
+     style="background-image: url('{% static 'assets/img/gallery/footer-bg.png' %}');">
     <div class="footer-area footer-padding">
       <div class="container">
         <div class="row justify-content-between">
@@ -84,9 +85,9 @@
           <!-- 2-ci sütun: Son 3 blog -->
           <div class="col-xl-4 col-lg-4 col-md-6 col-sm-12">
             <div class="single-footer-caption">
-              <h4 class="footer-title mb-4 text-white">Bloqlar</h4>
+              <h4 class="footer-title mb-4">Bloqlar</h4>
               <ul class="footer-blog-list">
-                {% for blog in latest_blogs %}
+                {% for blog in recent_posts %}
                   <li class="footer-blog-item d-flex align-items-center mb-4">
                     {% if blog.image %}
                       <div class="footer-blog-img">

@@ -21,7 +21,7 @@ def index(request):
  # Bloqların modeli
 
 def service_detail(request, pk):
-    service = get_object_or_404(Service, pk=pk)
+    service = get_object_or_404(Service, slug=slug)
     recent_blogs = Blog.objects.order_by('-created_at')[:7]  # Son 7 bloq
 
     context = {
